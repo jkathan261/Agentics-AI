@@ -15,14 +15,14 @@ This repository contains a front-end prototype with:
 - **Approval gate** — approve or request changes to a proposed plan.
 - **Activity Log** — session-level visibility into founder actions.
 - **Company Memory concept** — placeholder for future approved, searchable context.
-- **Quick-start workflows** — starting points for learning, planning, creating, researching, organising, and business growth.
+- **Quick-start workflows** — starting points for learning, planning, creating, researching, organising, and business growth.\n- **Workflow engine** — validated plan schema, specialist role suggestions, task dependencies, and guarded task-state transitions.\n- **Local workspace persistence** — saves demo state in this browser using versioned local storage.
 
 ## Run locally
 
 No build step or package installation is required.
 
 1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
+2. Open `index.html` in a modern browser.\n\nTo run the workflow-engine tests with Node.js:\n\n```bash\nnode --test workflow-engine.test.js\n```
 
 Or run a local static server:
 
@@ -38,7 +38,7 @@ This is a **front-end demo**, not yet a production AI agent platform.
 
 - AI CEO plans are simulated in the browser; no model API is connected.
 - Agent roles are interface representations, not autonomous background workers.
-- State is in memory and resets when the page is refreshed.
+- Demo state is stored in this browser only; it is not synced, backed up, encrypted by AGENTICS, or shared across devices. Clearing browser storage removes it.
 - There is no authentication, database, multi-user collaboration, or server-side audit log.
 - No external actions, purchases, messages, or deployments are executed.
 
@@ -56,7 +56,7 @@ These limitations are explicit by design. The next milestone is a secure backend
 
 - [x] Establish product identity and repository.
 - [x] Build the first interactive Command Center prototype.
-- [ ] Add automated tests and accessibility review.
+- [x] Add initial automated tests for plan validation and workflow transitions.\n- [ ] Complete accessibility review.
 - [ ] Design backend architecture and data model.
 - [ ] Implement secure authentication and workspace isolation.
 - [ ] Add model-provider abstraction and real AI CEO planning.
