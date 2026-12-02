@@ -1,5 +1,5 @@
 const state={agents:[{id:"r",name:"Research Agent",role:"Market intelligence",initial:"R"},{id:"s",name:"Strategy Agent",role:"Planning & analysis",initial:"S"},{id:"e",name:"Engineering Agent",role:"Product & systems",initial:"E"}],tasks:[{id:1,title:"Map the problem space",owner:"Research Agent",status:"In progress"},{id:2,title:"Draft strategic options",owner:"Strategy Agent",status:"Queued"},{id:3,title:"Outline technical approach",owner:"Engineering Agent",status:"Queued"}],approvals:[{id:1,title:"Approve initial project plan",detail:"Review the proposed three-workstream plan before accepting it.",status:"Pending"}],activity:[{text:"Workspace initialized",time:"Just now"},{text:"Three specialist agents brought online",time:"Just now"},{text:"Founder control enabled",time:"Just now"}],completed:0};
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s);\nconst STORAGE_KEY="agentics.workspace.v1";\nconst savedState=AGENTICSWorkflow.safeLoad(window.localStorage,STORAGE_KEY);\nif(savedState){state.agents=savedState.agents;state.tasks=savedState.tasks;state.approvals=savedState.approvals;state.activity=savedState.activity||[];state.completed=savedState.completed||0;}\nlet activePlan=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const homeMarkup=$("#page-content").innerHTML;
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
@@ -16,12 +16,13 @@ function approvalHTML(a){return `<div class="approval-card"><span class="approva
 function taskHTML(t){return `<div class="task-row"><span class="task-mark ${t.status==="Completed"?"done":""}"></span><div class="task-info"><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div><span class="task-state">${t.status}</span></div>`}
 function activityHTML(a){return `<div class="activity-row"><span class="activity-dot"></span><span>${esc(a.text)}</span><small>${a.time}</small></div>`}
 function showPlan(objective){
- const lower=objective.toLowerCase();
- const category=/learn|study|understand|practice|course/.test(lower)?"Learning":/trip|travel|event|schedule|organis/.test(lower)?"Planning":/business|customer|market|sell|revenue|startup/.test(lower)?"Business":/write|design|create|build|make|content/.test(lower)?"Creation":"Research & problem-solving";
- const steps=[["Understand","Clarify the goal, context, constraints, and what a good result looks like."],["Plan","Break the goal into manageable steps and identify useful specialist support."],["Deliver & review","Produce a first useful outcome, check it against the goal, and suggest next steps."]];
- $("#plan-content").innerHTML=`<p class="eyebrow">AI CEO · DRAFT PLAN</p><h2>Objective received</h2><p><b>${esc(objective)}</b></p><p>Suggested focus: <b>${category}</b>. This simulated plan turns your goal into a simple workflow:</p>${steps.map((p,i)=>`<div class="plan-step"><span class="step-number">${i+1}</span><div><b>${p[0]} Agent</b><p>${p[1]}</p></div></div>`).join("")}<p>No external actions, purchases, messages, or deployments will occur in this prototype.</p><div class="plan-footer"><button class="primary-button" id="accept-plan">Approve plan</button><button class="mini-button" id="revise-plan">Keep as draft</button></div>`;
+ activePlan=AGENTICSWorkflow.createPlan(objective);
+ const validation=AGENTICSWorkflow.validatePlan(activePlan);
+ if(!validation.valid){toast("Could not validate this plan.");return}
+ const steps=activePlan.steps;
+ $("#plan-content").innerHTML=`<p class="eyebrow">AI COORDINATOR · DRAFT PLAN</p><h2>Objective received</h2><p><b>${esc(activePlan.goal)}</b></p><p>Suggested focus: <b>${esc(activePlan.category)}</b>. Desired outcome: ${esc(activePlan.outcome)}</p>${steps.map((step,i)=>`<div class="plan-step"><span class="step-number">${i+1}</span><div><b>${esc(step.title)}</b><p>${esc(step.description)}</p><small>${esc(step.owner)} · ${step.approval_required?"Approval checkpoint":"Depends on previous step"}</small></div></div>`).join("")}<p>This is a locally generated planning preview. No external actions will occur.</p><div class="plan-footer"><button class="primary-button" id="accept-plan">Approve plan</button><button class="mini-button" id="revise-plan">Keep as draft</button></div>`;
  $("#plan-dialog").showModal();
- $("#accept-plan").onclick=()=>{state.approvals=state.approvals.filter(a=>a.id!==1);state.tasks.forEach(t=>t.status="Queued");state.tasks.unshift({id:Date.now(),title:"Define success metrics",owner:"Strategy Agent",status:"Queued"});log("Founder approved the draft plan");$("#plan-dialog").close();toast("Plan approved. Tasks added to the board.")};
+ $("#accept-plan").onclick=()=>{activePlan.status="approved";state.approvals=state.approvals.filter(a=>a.id!==1);activePlan.steps.forEach(step=>state.tasks.push({id:Date.now()+state.tasks.length,title:step.title,owner:step.owner,status:"Queued",dependsOn:step.depends_on}));log("Founder approved the workflow plan");$("#plan-dialog").close();toast("Plan approved and saved to this browser.")};
  $("#revise-plan").onclick=()=>{$("#plan-dialog").close();toast("Draft remains available for review.")};
 }
 function bindHome(){
@@ -50,7 +51,7 @@ document.addEventListener("click",e=>{
  const go=e.target.closest("[data-goto]");if(go){navigate(go.dataset.goto);return}
  const a=e.target.closest("[data-approve]");if(a){const item=state.approvals.find(x=>x.id===Number(a.dataset.approve));if(item){item.status="Approved";state.tasks.forEach(t=>t.status="Queued");log("Founder approved: "+item.title);toast("Approval recorded.");navigate("approvals")}return}
  const r=e.target.closest("[data-reject]");if(r){const item=state.approvals.find(x=>x.id===Number(r.dataset.reject));if(item){item.status="Changes requested";log("Founder requested changes: "+item.title);toast("Changes requested.");navigate("approvals")}return}
- const c=e.target.closest("[data-complete]");if(c){const task=state.tasks.find(x=>x.id===Number(c.dataset.complete));if(task){task.status="Completed";state.completed++;log("Task completed: "+task.title);navigate("tasks")}return}
+ const c=e.target.closest("[data-complete]");if(c){const task=state.tasks.find(x=>x.id===Number(c.dataset.complete));if(task){const blocked=task.dependsOn?.some(id=>{const prerequisite=state.tasks.find(item=>item.title===activePlan?.steps.find(step=>step.id===id)?.title);return prerequisite&&prerequisite.status!=="Completed"});if(blocked){toast("Complete prerequisite tasks first.");return}task.status="Completed";state.completed++;log("Task completed: "+task.title);navigate("tasks")}return}
 });
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 bindHome();render();
