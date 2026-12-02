@@ -125,5 +125,8 @@
     }
   }
 
-  return { createPlan, validatePlan, transitionStep, safeLoad, safeSave };
+  const api = { createPlan, validatePlan, transitionStep, safeLoad, safeSave };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.AGENTICSWorkflow = api;
+  return api;
 })(typeof window !== "undefined" ? window : globalThis);
