@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="AGENTICS — a human-controlled AI company operating system." />
-  <title>AGENTICS — Command Center</title>
+  <meta name="description" content="AGENTICS — a human-controlled AI workspace for getting things done." />
+  <title>AGENTICS — AI Workspace</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#"><span class="brand-mark">A</span><span>AGENTICS<small>COMPANY OS</small></span></a>
-    <div class="workspace-switch"><span class="workspace-dot"></span><span><b>My Company</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>AGENTICS<small>AI WORKSPACE</small></span></a>
+    <div class="workspace-switch"><span class="workspace-dot"></span><span><b>My Workspace</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
     <p class="nav-label">WORKSPACE</p>
     <nav class="nav-list">
       <button class="nav-item active" data-view="overview">◫ <span>Command Center</span></button>
       <button class="nav-item" data-view="agents">◎ <span>Agent Workforce</span><em>3</em></button>
       <button class="nav-item" data-view="tasks">☷ <span>Task Board</span></button>
-      <button class="nav-item" data-view="memory">▤ <span>Company Memory</span></button>
+      <button class="nav-item" data-view="memory">▤ <span>Workspace Memory</span></button>
     </nav>
     <p class="nav-label second-label">MANAGEMENT</p>
     <nav class="nav-list">
@@ -50,8 +50,8 @@
       <div class="dashboard-grid">
         <section class="panel"><div class="panel-heading"><div><h3>Agent workforce</h3><p>Your AI helpers</p></div><button class="text-button" data-goto="agents">View all →</button></div><div id="agent-preview" class="agent-list"></div></section>
         <section class="panel"><div class="panel-heading"><div><h3>Needs your attention</h3><p>Decisions stay with you</p></div><span class="count-badge" id="approval-badge">1</span></div><div id="approval-preview"></div></section>
-        <section class="panel"><div class="panel-heading"><div><h3>Recent tasks</h3><p>Work across your company</p></div><button class="text-button" data-goto="tasks">Task board →</button></div><div id="task-preview"></div></section>
-        <section class="panel"><div class="panel-heading"><div><h3>Company activity</h3><p>Transparent by design</p></div><button class="text-button" data-goto="activity">View log →</button></div><div id="activity-preview" class="activity-list"></div></section>
+        <section class="panel"><div class="panel-heading"><div><h3>Recent tasks</h3><p>Work across your workspace</p></div><button class="text-button" data-goto="tasks">Task board →</button></div><div id="task-preview"></div></section>
+        <section class="panel"><div class="panel-heading"><div><h3>Workspace activity</h3><p>Transparent by design</p></div><button class="text-button" data-goto="activity">View log →</button></div><div id="activity-preview" class="activity-list"></div></section>
       </div>
       <footer class="footer-note">AGENTICS <span>•</span> Intelligence for everyday work <span>•</span> Prototype v0.1</footer>
     </section>
@@ -59,6 +59,7 @@
 </div>
 <dialog id="plan-dialog" class="modal"><form method="dialog" class="modal-close-form"><button class="close-button" aria-label="Close">×</button></form><div class="modal-content" id="plan-content"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="workflow-engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
