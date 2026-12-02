@@ -16,13 +16,16 @@ function approvalHTML(a){return `<div class="approval-card"><span class="approva
 function taskHTML(t){return `<div class="task-row"><span class="task-mark ${t.status==="Completed"?"done":""}"></span><div class="task-info"><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div><span class="task-state">${t.status}</span></div>`}
 function activityHTML(a){return `<div class="activity-row"><span class="activity-dot"></span><span>${esc(a.text)}</span><small>${a.time}</small></div>`}
 function showPlan(objective){
- const steps=[["Research","Clarify the problem, audience, and existing alternatives."],["Strategy","Compare opportunities and recommend a focused first milestone."],["Engineering","Translate the approved direction into a technical delivery outline."]];
- $("#plan-content").innerHTML=`<p class="eyebrow">AI CEO · DRAFT PLAN</p><h2>Objective received</h2><p><b>${esc(objective)}</b></p><p>This simulated plan divides the objective into proposed workstreams:</p>${steps.map((p,i)=>`<div class="plan-step"><span class="step-number">${i+1}</span><div><b>${p[0]} Agent</b><p>${p[1]}</p></div></div>`).join("")}<p>No external actions, purchases, messages, or deployments will occur in this prototype.</p><div class="plan-footer"><button class="primary-button" id="accept-plan">Approve plan</button><button class="mini-button" id="revise-plan">Keep as draft</button></div>`;
+ const lower=objective.toLowerCase();
+ const category=/learn|study|understand|practice|course/.test(lower)?"Learning":/trip|travel|event|schedule|organis/.test(lower)?"Planning":/business|customer|market|sell|revenue|startup/.test(lower)?"Business":/write|design|create|build|make|content/.test(lower)?"Creation":"Research & problem-solving";
+ const steps=[["Understand","Clarify the goal, context, constraints, and what a good result looks like."],["Plan","Break the goal into manageable steps and identify useful specialist support."],["Deliver & review","Produce a first useful outcome, check it against the goal, and suggest next steps."]];
+ $("#plan-content").innerHTML=`<p class="eyebrow">AI CEO · DRAFT PLAN</p><h2>Objective received</h2><p><b>${esc(objective)}</b></p><p>Suggested focus: <b>${category}</b>. This simulated plan turns your goal into a simple workflow:</p>${steps.map((p,i)=>`<div class="plan-step"><span class="step-number">${i+1}</span><div><b>${p[0]} Agent</b><p>${p[1]}</p></div></div>`).join("")}<p>No external actions, purchases, messages, or deployments will occur in this prototype.</p><div class="plan-footer"><button class="primary-button" id="accept-plan">Approve plan</button><button class="mini-button" id="revise-plan">Keep as draft</button></div>`;
  $("#plan-dialog").showModal();
  $("#accept-plan").onclick=()=>{state.approvals=state.approvals.filter(a=>a.id!==1);state.tasks.forEach(t=>t.status="Queued");state.tasks.unshift({id:Date.now(),title:"Define success metrics",owner:"Strategy Agent",status:"Queued"});log("Founder approved the draft plan");$("#plan-dialog").close();toast("Plan approved. Tasks added to the board.")};
  $("#revise-plan").onclick=()=>{$("#plan-dialog").close();toast("Draft remains available for review.")};
 }
 function bindHome(){
+ document.querySelectorAll("[data-template]").forEach(button=>button.addEventListener("click",()=>{const input=$("#objective-input");input.value=button.dataset.template;input.focus();input.scrollIntoView({behavior:"smooth",block:"center"})}));
  $("#objective-form").addEventListener("submit",e=>{e.preventDefault();const v=$("#objective-input").value.trim();if(v)showPlan(v)});
  $("#new-objective").addEventListener("click",()=>{$("#objective-input").focus();window.scrollTo({top:0,behavior:"smooth"})});
 }
