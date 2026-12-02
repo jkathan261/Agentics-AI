@@ -1,8 +1,8 @@
 # AGENTICS — Company Operating System
 
-**An AI-native operating system for building and running companies with intelligent AI agents, collaborative workflows, and a human-controlled AI CEO.**
+**A human-controlled AI workspace that helps individuals and teams turn goals into organised, reviewable work.**
 
-AGENTICS is a human-led command layer for a flexible AI workforce. A founder sets an objective; an AI CEO can turn it into a proposed plan, coordinate specialist agents, and present work for human review.
+AGENTICS is designed for everyday usefulness across learning, personal projects, research, creative work, small businesses, and team coordination. A user sets an objective; an AI coordinator can shape it into a proposed plan and present the work for human review.
 
 ## Current milestone: MVP foundation
 
@@ -14,7 +14,8 @@ This repository contains a front-end prototype with:
 - **Task Board** — inspect tasks and mark demo tasks complete.
 - **Approval gate** — approve or request changes to a proposed plan.
 - **Activity Log** — session-level visibility into founder actions.
-- **Company Memory concept** — placeholder for future approved, searchable company context.
+- **Company Memory concept** — placeholder for future approved, searchable context.
+- **Quick-start workflows** — starting points for learning, planning, creating, researching, organising, and business growth.
 
 ## Run locally
 
@@ -69,4 +70,4 @@ Issues and focused pull requests are welcome. For substantial changes, open an i
 
 ---
 
-**AGENTICS** · Human-led intelligence infrastructure · Prototype v0.1
+**AGENTICS** · Human-led intelligence for everyday work · Prototype v0.2
