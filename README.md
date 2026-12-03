@@ -1,48 +1,56 @@
 # AGENTICS
 
-**An open-source AI workforce platform for turning goals into coordinated, human-supervised work.**
+**An open-source AI workforce workspace for turning goals into coordinated, human-supervised work.**
 
-AGENTICS is being built around a simple idea: one person should be able to define an outcome, assemble a capable AI team, coordinate its work, and review the results from one workspace.
+AGENTICS helps an individual or team turn an objective into a proposed plan, assign workstreams to specialist roles, and review progress from one command center.
 
-We are building **open-source first, with paid premium services**. The community edition is intended to remain useful on its own. Paid offerings will focus on managed infrastructure, collaboration, governance, and support—not on making the open-source project unusable.
+**Status: MVP v1 development branch.** This release is a goal-planning and task-tracking prototype, not an autonomous multi-agent production system. See docs/PRODUCT-BOUNDARIES.md for implemented and planned capabilities.
 
-> **Project status:** Early-stage / under active development. Features described in the roadmap are plans unless they are documented as implemented.
+## Run locally
 
-## Why AGENTICS?
+Requirements: Node.js 20 or newer.
 
-- **Goal-oriented:** Start with the outcome, not a maze of tools.
-- **Coordinated agents:** Delegate work to specialized agents and bring results together.
-- **Human control:** Keep people in charge of approvals, permissions, and consequential actions.
-- **Extensible:** Build toward integrations, reusable workflows, and multiple model providers.
-- **Open:** Invite developers and users to inspect, improve, and adapt the project.
+1. Clone this repository.
+2. Run `npm start`.
+3. Open http://localhost:3000.
+4. Enter a goal and generate a proposed plan.
+5. Approve, dismiss, or mark tasks complete from the workspace.
 
-## Product direction
+No npm packages are required at runtime.
 
-1. A reliable, self-hostable community edition.
-2. A clear workflow: define a goal → propose a plan → approve it → execute bounded tasks → review results.
-3. Transparent task status, logs, and recoverable failures.
-4. Optional hosted AGENTICS services for teams that prefer managed infrastructure.
+## Optional AI model connection
 
-See [ROADMAP.md](ROADMAP.md) for the staged plan and [CONTRIBUTING.md](CONTRIBUTING.md) to participate.
+Without provider settings, AGENTICS uses a clearly labelled demo planner. To enable goal-specific planning, set these environment variables on the server:
 
-## Repository
+- `MODEL_BASE_URL`: base URL for an OpenAI-compatible API (for example, a provider's /v1 endpoint).
+- `MODEL_API_KEY`: secret API key, stored only on the server.
+- `MODEL_NAME`: model identifier accepted by that provider.
 
-- [Issues](https://github.com/jkathan261/Agentics-AI/issues) — bugs, questions, and proposals
-- [Discussions](https://github.com/jkathan261/Agentics-AI/discussions) — ideas and community conversations (if enabled)
-- [Roadmap](ROADMAP.md) — priorities and milestones
+See .env.example. Never commit real credentials or put secrets in browser code. Model usage may incur provider charges.
 
-## Development principles
+## What works in this MVP
 
-- Ship working, testable increments rather than ambitious demos.
-- Make costs, permissions, and agent actions visible.
-- Never expose API keys, credentials, or private user data in logs or commits.
-- Require explicit human approval for external, destructive, financial, or otherwise high-impact actions.
-- Document limitations honestly; do not describe planned features as available.
+- Responsive Command Center, Workforce, Tasks, and Activity views.
+- Goal submission and structured work-plan generation.
+- Demo mode without a model provider.
+- Optional server-side model-provider integration.
+- Local task approval, dismissal, and completion tracking.
+- Local activity history in the browser.
 
-## License
+## Not implemented yet
 
-AGENTICS is currently published under the [Apache License 2.0](LICENSE). It permits use, modification, and redistribution, including commercial use, subject to its terms. The license does not grant rights to the AGENTICS name or trademarks.
+Independent agent execution, external tool integrations, user accounts, shared cloud workspaces, billing, and enterprise administration are not part of this MVP.
 
-## Get involved
+## Project docs
 
-Start with a focused issue or read the contribution guide. Useful early contributions include reproducible bug reports, documentation improvements, tests, accessibility feedback, and small, well-scoped pull requests.
+- [Product roadmap](ROADMAP.md)
+- [Architecture and production gaps](docs/ARCHITECTURE.md)
+- [Product boundaries](docs/PRODUCT-BOUNDARIES.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
+## Community and license
+
+AGENTICS is open-source under Apache-2.0. Contributions, bug reports, and thoughtful product feedback are welcome. The community edition is intended to remain useful for self-hosters; future paid services may focus on managed hosting, collaboration, governance, and support.
+
+The AGENTICS name and branding are not granted by the software license.
